@@ -74,7 +74,7 @@ class Location(metaclass=PoolMeta):
     def get_has_stock(cls, locations, name):
         Product = Pool().get('product.product')
         result = {location.id: False for location in locations}
-        for sub_locations in grouped_slice(locations):
+        for sub_locations in grouped_slice(locations, count=1000):
             quantities = Product.products_by_location(
                 [location.id for location in sub_locations],
                 with_childs=False)
@@ -115,7 +115,7 @@ class Location(metaclass=PoolMeta):
         locations = cls.search([
                 ('type', '=', 'storage'),
                 ], order=[('id', 'ASC')])
-        for sub_locations in grouped_slice(locations):
+        for sub_locations in grouped_slice(locations, count=1000):
             quantities = Product.products_by_location(
                 [location.id for location in sub_locations],
                 with_childs=False)
